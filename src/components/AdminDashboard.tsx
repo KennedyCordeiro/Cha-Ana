@@ -394,15 +394,15 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] pb-16">
+    <div className="min-h-screen bg-background pb-16">
       {/* Cabeçalho Admin */}
-      <header className="sticky top-0 z-30 border-b border-[#E6DFD5] bg-[#FAF9F6]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div>
-            <p className="text-xs font-medium tracking-wider text-[#C86D51] uppercase">
+            <p className="text-xs font-medium tracking-wider text-terracotta uppercase">
               Painel Administrativo
             </p>
-            <h1 className="text-xl font-semibold text-[#2D2A26] sm:text-2xl">
+            <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
               Gerenciamento do Chá de Casa Nova Ana Lucia
             </h1>
           </div>
@@ -429,25 +429,25 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
           className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-[#706A63]">
+              <CardTitle className="text-sm font-medium text-muted">
                 Total de Presentes
               </CardTitle>
-              <GiftIcon className="h-4 w-4 text-[#5B7065]" />
+              <GiftIcon className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-[#2D2A26]">{stats.total}</p>
+              <p className="text-3xl font-bold text-foreground">{stats.total}</p>
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-[#706A63]">
+              <CardTitle className="text-sm font-medium text-muted">
                 Disponíveis
               </CardTitle>
-              <CheckCircle2 className="h-4 w-4 text-[#5B7065]" />
+              <CheckCircle2 className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-[#5B7065]">
+              <p className="text-3xl font-bold text-primary">
                 {stats.available}
               </p>
             </CardContent>
@@ -455,13 +455,13 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
 
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-[#706A63]">
+              <CardTitle className="text-sm font-medium text-muted">
                 Reservados
               </CardTitle>
-              <UserCheck className="h-4 w-4 text-[#C86D51]" />
+              <UserCheck className="h-4 w-4 text-terracotta" />
             </CardHeader>
             <CardContent>
-              <p className="text-3xl font-bold text-[#C86D51]">
+              <p className="text-3xl font-bold text-terracotta">
                 {stats.reserved}
               </p>
             </CardContent>
@@ -507,7 +507,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="relative w-full sm:w-60">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8C857B]" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-light" />
                 <Input
                   placeholder="Buscar item ou convidado..."
                   value={search}
@@ -560,8 +560,8 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
             <PageLoader message="Carregando lista de presentes..." />
           ) : filteredGifts.length === 0 ? (
             <div className="flex flex-col items-center gap-3 p-12 text-center">
-              <GiftIcon className="h-10 w-10 text-[#8C857B]" />
-              <p className="text-sm font-medium text-[#2D2A26]">
+              <GiftIcon className="h-10 w-10 text-muted-light" />
+              <p className="text-sm font-medium text-foreground">
                 {gifts.length === 0
                   ? 'Nenhum presente cadastrado ainda. Clique em "Popular lista inicial (89 itens)" para começar.'
                   : "Nenhum presente encontrado com os filtros aplicados."}
@@ -596,15 +596,15 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                     <TableCell>
                       {gift.isReserved && gift.reservedBy ? (
                         <div className="space-y-0.5 text-xs">
-                          <p className="font-semibold text-[#2D2A26]">
+                          <p className="font-semibold text-foreground">
                             {gift.reservedBy.name}
                           </p>
-                          <p className="text-[#706A63]">
+                          <p className="text-muted">
                             {gift.reservedBy.phone}
                           </p>
                         </div>
                       ) : (
-                        <span className="text-xs text-[#8C857B]">—</span>
+                        <span className="text-xs text-muted-light">—</span>
                       )}
                     </TableCell>
                     <TableCell>
@@ -613,7 +613,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                           href={sanitizeHttpUrl(gift.exampleUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#5B7065] hover:underline">
+                          className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
                           <ExternalLink className="h-3.5 w-3.5" />
                           Abrir link
                         </a>
@@ -621,7 +621,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                         <button
                           type="button"
                           onClick={() => openEditGiftModal(gift)}
-                          className="inline-flex items-center gap-1 text-xs text-[#8C857B] hover:text-[#2D2A26] cursor-pointer">
+                          className="inline-flex items-center gap-1 text-xs text-muted-light hover:text-foreground cursor-pointer">
                           <Link2 className="h-3.5 w-3.5" />
                           Adicionar link
                         </button>
@@ -653,7 +653,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                             size="sm"
                             onClick={() => handleReleaseGift(gift)}
                             title="Deixar livre novamente"
-                            className="border-[#C86D51]/40 text-[#A45238] hover:bg-[#C86D51]/10">
+                            className="border-terracotta/40 text-terracotta-deep hover:bg-terracotta/10">
                             <Undo2 className="h-3.5 w-3.5" />
                             <span className="hidden xl:inline">Liberar</span>
                           </Button>

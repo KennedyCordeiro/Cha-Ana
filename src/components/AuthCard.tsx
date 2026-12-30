@@ -70,11 +70,11 @@ export function AuthCard({ onLogin }: AuthCardProps) {
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-[#C86D51]/10 blur-3xl"
+        className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-terracotta/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -bottom-28 h-80 w-80 rounded-full bg-[#5B7065]/12 blur-3xl"
+        className="pointer-events-none absolute -right-24 -bottom-28 h-80 w-80 rounded-full bg-primary/12 blur-3xl"
       />
 
       <motion.div
@@ -83,22 +83,22 @@ export function AuthCard({ onLogin }: AuthCardProps) {
         transition={{ duration: 0.45, ease: "easeOut" }}
         className="relative z-10 w-full max-w-md">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E6DFD5] bg-white shadow-xs">
-            <Home className="h-7 w-7 text-[#5B7065]" />
+          <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-surface shadow-xs">
+            <Home className="h-7 w-7 text-primary" />
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6DFD5] bg-white px-3.5 py-1 text-xs font-medium tracking-wider text-[#C86D51] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-medium tracking-wider text-terracotta uppercase">
             <Sparkles className="h-3.5 w-3.5" />
             Chá de Casa Nova Ana Lucia
           </span>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#2D2A26] sm:text-3xl">
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Lista de Presentes
           </h1>
-          <p className="mt-1.5 text-sm text-[#706A63]">
+          <p className="mt-1.5 text-sm text-muted">
             Identifique-se para escolher um presente com carinho.
           </p>
         </div>
 
-        <Card className="border-[#E6DFD5] bg-white/95 shadow-sm backdrop-blur-xs">
+        <Card className="border-border bg-surface/95 shadow-sm backdrop-blur-xs">
           <CardHeader className="pb-3">
             <CardTitle className="text-base">Acesso à Lista</CardTitle>
             <CardDescription>
@@ -117,11 +117,11 @@ export function AuthCard({ onLogin }: AuthCardProps) {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="guest-name"
-                      className="text-xs font-medium text-[#5B554E]">
+                      className="text-xs font-medium text-stone">
                       Nome e Sobrenome
                     </label>
                     <div className="relative">
-                      <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8C857B]" />
+                      <User className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-light" />
                       <Input
                         id="guest-name"
                         type="text"
@@ -138,11 +138,11 @@ export function AuthCard({ onLogin }: AuthCardProps) {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="guest-phone"
-                      className="text-xs font-medium text-[#5B554E]">
+                      className="text-xs font-medium text-stone">
                       Telefone (WhatsApp)
                     </label>
                     <div className="relative">
-                      <Phone className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8C857B]" />
+                      <Phone className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-light" />
                       <Input
                         id="guest-phone"
                         type="tel"
@@ -170,11 +170,11 @@ export function AuthCard({ onLogin }: AuthCardProps) {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="admin-password"
-                      className="text-xs font-medium text-[#5B554E]">
+                      className="text-xs font-medium text-stone">
                       Senha do Administrador
                     </label>
                     <div className="relative">
-                      <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8C857B]" />
+                      <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-light" />
                       <Input
                         id="admin-password"
                         type="password"

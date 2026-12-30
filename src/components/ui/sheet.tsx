@@ -31,13 +31,13 @@ const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-y-0 right-0 z-50 flex h-full w-3/4 max-w-sm flex-col gap-4 border-l border-[#E6DFD5] bg-white p-6 shadow-xl",
+        "fixed inset-y-0 right-0 z-50 flex h-full w-3/4 max-w-sm flex-col gap-4 border-l border-border bg-surface p-6 shadow-xl",
         className
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute top-4 right-4 rounded-lg p-1 text-[#706A63] opacity-70 transition-opacity hover:opacity-100">
+      <DialogPrimitive.Close className="absolute top-4 right-4 rounded-lg p-1 text-muted opacity-70 transition-opacity hover:opacity-100">
         <X className="h-4 w-4" />
         <span className="sr-only">Fechar</span>
       </DialogPrimitive.Close>
@@ -60,7 +60,7 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-lg font-semibold text-[#2D2A26]", className)}
+    className={cn("text-lg font-semibold text-foreground", className)}
     {...props}
   />
 ));

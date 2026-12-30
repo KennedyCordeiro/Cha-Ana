@@ -1,17 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf9f6;
-  --foreground: #2d2a26;
-  --primary: #5b7065;
-  --terracotta: #c86d51;
-  --muted: #706a63;
-  --border: #e6dfd5;
+  /* Paleta principal — Chá de Casa Nova */
+  --palette-cream: #faf9f6;
+  --palette-white: #ffffff;
+  --palette-linen: #f7f5f0;
+  --palette-sand: #efece6;
+  --palette-sand-hover: #e5e0d7;
+  --palette-border: #e6dfd5;
+
+  --palette-charcoal: #2d2a26;
+  --palette-stone: #5b554e;
+  --palette-muted: #706a63;
+  --palette-muted-light: #8c857b;
+
+  --palette-sage: #5b7065;
+  --palette-sage-hover: #4c5f55;
+  --palette-sage-deep: #43544b;
+
+  --palette-terracotta: #c86d51;
+  --palette-terracotta-hover: #b55e43;
+  --palette-terracotta-deep: #a45238;
+  --palette-highlight-bg: #fffdfb;
+}
+
+@theme inline {
+  --color-background: var(--palette-cream);
+  --color-foreground: var(--palette-charcoal);
+
+  --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-linen);
+  --color-surface-highlight: var(--palette-highlight-bg);
+  --color-secondary: var(--palette-sand);
+  --color-secondary-hover: var(--palette-sand-hover);
+  --color-border: var(--palette-border);
+
+  --color-primary: var(--palette-sage);
+  --color-primary-hover: var(--palette-sage-hover);
+  --color-primary-deep: var(--palette-sage-deep);
+
+  --color-terracotta: var(--palette-terracotta);
+  --color-terracotta-hover: var(--palette-terracotta-hover);
+  --color-terracotta-deep: var(--palette-terracotta-deep);
+
+  --color-stone: var(--palette-stone);
+  --color-muted: var(--palette-muted);
+  --color-muted-light: var(--palette-muted-light);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }

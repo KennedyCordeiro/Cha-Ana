@@ -28,13 +28,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen bg-[#FAF9F6] text-[#2D2A26] antialiased selection:bg-[#5B7065]/20 selection:text-[#2D2A26]">
+      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground">
         {children}
         <Toaster
           position="top-center"
           richColors
           toastOptions={{
-            className: "rounded-xl border border-[#E6DFD5]",
+            className: "rounded-xl border border-border",
           }}
         />
       </body>

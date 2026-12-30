@@ -4,24 +4,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B7065]/40 disabled:pointer-events-none disabled:opacity-50 cursor-pointer active:scale-[0.99]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-50 cursor-pointer active:scale-[0.99]",
   {
     variants: {
       variant: {
         default:
-          "bg-[#5B7065] text-white shadow-sm hover:bg-[#4c5f55]",
+          "bg-primary text-white shadow-sm hover:bg-primary-hover",
         terracotta:
-          "bg-[#C86D51] text-white shadow-sm hover:bg-[#b55e43]",
+          "bg-terracotta text-white shadow-sm hover:bg-terracotta-hover",
         destructive:
           "bg-red-600 text-white shadow-sm hover:bg-red-700",
         outline:
-          "border border-[#E6DFD5] bg-white text-[#2D2A26] hover:bg-[#FAF9F6]",
+          "border border-border bg-surface text-foreground hover:bg-background",
         secondary:
-          "bg-[#EFECE6] text-[#2D2A26] hover:bg-[#E5E0D7]",
+          "bg-secondary text-foreground hover:bg-secondary-hover",
         ghost:
-          "text-[#2D2A26] hover:bg-[#EFECE6]/70",
+          "text-foreground hover:bg-secondary/70",
         link:
-          "text-[#5B7065] underline-offset-4 hover:underline",
+          "text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",
