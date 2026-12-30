@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Chá de Casa Nova | Site em andamento",
-  description: "Estamos preparando nosso cantinho especial para o Chá de Casa Nova.",
+  title: "Chá de Casa Nova Ana Lucia| Lista de Presentes",
+  description:
+    "Escolha seu presente para o nosso Chá de Casa Nova e celebre esse novo lar conosco.",
 };
 
 export default function RootLayout({
@@ -13,8 +15,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen antialiased selection:bg-[#c86d51]/20 selection:text-[#2d2a26]">
+      <body className="min-h-screen bg-[#FAF9F6] text-[#2D2A26] antialiased selection:bg-[#5B7065]/20 selection:text-[#2D2A26]">
         {children}
+        <Toaster
+          position="top-center"
+          richColors
+          toastOptions={{
+            className: "rounded-xl border border-[#E6DFD5]",
+          }}
+        />
       </body>
     </html>
   );
