@@ -68,7 +68,7 @@ export function GiftLinkPreviewImage({
   }, [safeUrl]);
 
   const boxClass = cn(
-    "relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border/70 bg-surface-muted sm:h-32 sm:w-32",
+    "relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border/70 bg-surface-muted sm:h-28 sm:w-28",
     className
   );
 

@@ -177,7 +177,6 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
       );
       setCelebratingGiftName(selectedGift.name);
       setSelectedGift(null);
-      // toast.success("Presente escolhido com sucesso! Muito obrigado!");
 
       setTimeout(() => {
         setCelebratingGiftName(null);
@@ -386,7 +385,7 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
             variants={containerVariants}
             initial="hidden"
             animate="show"
-            className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {filteredGifts.map((gift) => {
               const mine = isChosenByMe(gift);
               const safeExampleUrl = sanitizeHttpUrl(gift.exampleUrl);
@@ -395,7 +394,7 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
                 <motion.div key={gift._id} variants={cardVariants} layout>
                   <Card
                     className={cn(
-                      "flex h-full items-center gap-5 rounded-3xl p-5 transition-all duration-200",
+                      "flex h-full items-center gap-3.5 overflow-hidden rounded-3xl p-4 sm:gap-5 sm:p-5 transition-all duration-200",
                       mine
                         ? "border-terracotta/50 bg-surface-highlight ring-1 ring-terracotta/20"
                         : gift.isReserved
@@ -411,18 +410,18 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
                       <div>
                         <h3
                           className={cn(
-                            "line-clamp-2 text-lg font-semibold leading-snug text-foreground sm:text-xl",
+                            "line-clamp-2 text-base font-semibold leading-snug text-foreground sm:text-lg",
                             gift.isReserved && !mine && "text-muted",
                           )}>
                           {gift.name}
                         </h3>
 
-                        <p className="mt-1 text-sm text-muted">
+                        <p className="mt-1 text-xs text-muted sm:text-sm">
                           {gift.category}
                         </p>
                       </div>
 
-                      <div className="mt-4 flex flex-nowrap items-center justify-between gap-1.5 overflow-x-auto">
+                      <div className="mt-4 flex flex-wrap items-right justify-between gap-2">
                         {mine ? (
                           <Badge
                             variant="mine"
@@ -446,17 +445,17 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
                           </Badge>
                         )}
 
-                        <div className="flex shrink-0 flex-nowrap items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                           {safeExampleUrl && (
                             <Button
                               size="sm"
                               asChild
-                              className="h-8 shrink-0 whitespace-nowrap rounded-xl bg-primary px-3 text-[11px] font-medium text-white hover:bg-primary-hover sm:text-xs">
+                              className="h-8 shrink-0 whitespace-nowrap rounded-xl bg-primary px-3 text-xs font-medium text-white hover:bg-primary-hover sm:px-3.5">
                               <a
                                 href={safeExampleUrl}
                                 target="_blank"
                                 rel="noopener noreferrer">
-                                <ExternalLink className="h-3.5 w-3.5" />
+                                <ExternalLink className="h-3 w-3" />
                                 Ver exemplo
                               </a>
                             </Button>
@@ -467,8 +466,8 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
                               variant="outline"
                               size="sm"
                               onClick={() => setReleaseGift(gift)}
-                              className="h-8 shrink-0 whitespace-nowrap rounded-xl border-terracotta/40 px-3 text-[11px] font-medium text-terracotta-deep hover:bg-terracotta/10 sm:text-xs">
-                              <Undo2 className="h-3.5 w-3.5" />
+                              className="h-8 shrink-0 whitespace-nowrap rounded-xl border-terracotta/40 px-3 text-xs font-medium text-terracotta-deep hover:bg-terracotta/10 sm:px-3.5">
+                              <Undo2 className="h-3 w-3" />
                               Liberar
                             </Button>
                           ) : (
@@ -480,7 +479,7 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
                               disabled={gift.isReserved}
                               onClick={() => setSelectedGift(gift)}
                               className={cn(
-                                "h-8 shrink-0 whitespace-nowrap rounded-xl px-3 text-[11px] font-medium sm:text-xs",
+                                "h-8 shrink-0 whitespace-nowrap rounded-xl px-3 text-xs font-medium sm:px-4",
                                 !gift.isReserved &&
                                   "bg-foreground text-white hover:bg-foreground/90",
                               )}>
@@ -489,7 +488,7 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
                               )}
                               {gift.isReserved
                                 ? "Escolhido"
-                                : "Escolher Presente"}
+                                : "Quero presentear"}
                             </Button>
                           )}
                         </div>
