@@ -41,7 +41,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { cn, normalizePhone } from "@/lib/utils";
+import { cn, normalizePhone, sanitizeHttpUrl } from "@/lib/utils";
 import type { GuestSession } from "@/types/auth";
 import type { Gift, GiftFilterStatus } from "@/types/gift";
 
@@ -440,14 +440,14 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
                     </CardHeader>
 
                     <CardFooter className="flex flex-col items-stretch gap-2 pt-2">
-                      {gift.exampleUrl && (
+                      {sanitizeHttpUrl(gift.exampleUrl) && (
                         <Button
                           variant="outline"
                           size="sm"
                           asChild
                           className="w-full">
                           <a
-                            href={gift.exampleUrl}
+                            href={sanitizeHttpUrl(gift.exampleUrl)}
                             target="_blank"
                             rel="noopener noreferrer">
                             <ExternalLink className="h-3.5 w-3.5" />

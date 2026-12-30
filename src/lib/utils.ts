@@ -29,6 +29,34 @@ export function normalizePhone(phone: string): string {
 }
 
 /**
+ * Garante que links de exemplo usem apenas protocolos http/https,
+ * bloqueando URLs inseguras como file:// ou javascript:.
+ */
+export function sanitizeHttpUrl(url?: string | null): string {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  if (!trimmed) return "";
+
+  if (/^(file|javascript|data|vbscript):/i.test(trimmed)) {
+    return "";
+  }
+
+  const candidate = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+/**
  * Escapa uma célula para CSV com suporte a vírgulas, aspas e quebras de linha.
  */
 function escapeCsvCell(value: string): string {

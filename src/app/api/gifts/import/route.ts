@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongodb";
+import { sanitizeHttpUrl } from "@/lib/utils";
 import GiftModel from "@/models/Gift";
 
 interface RawImportItem {
@@ -34,7 +35,9 @@ export async function POST(request: NextRequest) {
             ? item.category.trim()
             : "Cozinha",
         exampleUrl:
-          typeof item.exampleUrl === "string" ? item.exampleUrl.trim() : "",
+          typeof item.exampleUrl === "string"
+            ? sanitizeHttpUrl(item.exampleUrl)
+            : "",
         isReserved: false,
       }))
       .filter((item) => item.name.length > 0);

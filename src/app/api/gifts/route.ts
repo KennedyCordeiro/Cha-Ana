@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongodb";
+import { sanitizeHttpUrl } from "@/lib/utils";
 import GiftModel from "@/models/Gift";
 
 export const dynamic = "force-dynamic";
@@ -32,7 +33,9 @@ export async function POST(request: NextRequest) {
         ? body.category.trim()
         : "Cozinha";
     const exampleUrl =
-      typeof body?.exampleUrl === "string" ? body.exampleUrl.trim() : "";
+      typeof body?.exampleUrl === "string"
+        ? sanitizeHttpUrl(body.exampleUrl)
+        : "";
 
     if (!name) {
       return NextResponse.json(

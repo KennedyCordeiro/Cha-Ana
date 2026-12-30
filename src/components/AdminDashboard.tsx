@@ -54,7 +54,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { cn, exportGiftsToCsv, formatPhone, parseCsvGifts } from "@/lib/utils";
+import {
+  cn,
+  exportGiftsToCsv,
+  formatPhone,
+  parseCsvGifts,
+  sanitizeHttpUrl,
+} from "@/lib/utils";
 import { GIFT_CATEGORIES, type Gift } from "@/types/gift";
 
 interface AdminDashboardProps {
@@ -602,9 +608,9 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
                       )}
                     </TableCell>
                     <TableCell>
-                      {gift.exampleUrl ? (
+                      {sanitizeHttpUrl(gift.exampleUrl) ? (
                         <a
-                          href={gift.exampleUrl}
+                          href={sanitizeHttpUrl(gift.exampleUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-medium text-[#5B7065] hover:underline">

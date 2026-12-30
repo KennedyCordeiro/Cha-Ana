@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { connectToDatabase } from "@/lib/mongodb";
+import { sanitizeHttpUrl } from "@/lib/utils";
 import GiftModel from "@/models/Gift";
 
 interface RouteContext {
@@ -107,7 +108,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       updateSet.category = body.category.trim();
     }
     if (typeof body?.exampleUrl === "string") {
-      updateSet.exampleUrl = body.exampleUrl.trim();
+      updateSet.exampleUrl = sanitizeHttpUrl(body.exampleUrl);
     }
     if (typeof body?.isReserved === "boolean") {
       updateSet.isReserved = body.isReserved;

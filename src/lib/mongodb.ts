@@ -27,7 +27,8 @@ export async function connectToDatabase(): Promise<Mongoose> {
     return cached.conn;
   }
 
-  const mongoUri = process.env.MONGODB_URI;
+  const rawUri = process.env.MONGODB_URI;
+  const mongoUri = rawUri ? rawUri.trim().replace(/^["']|["']$/g, "") : "";
 
   if (!mongoUri) {
     throw new Error(
@@ -39,6 +40,7 @@ export async function connectToDatabase(): Promise<Mongoose> {
     cached.promise = mongoose
       .connect(mongoUri, {
         bufferCommands: false,
+        serverSelectionTimeoutMS: 8000,
       })
       .then((mongooseInstance) => mongooseInstance);
   }
