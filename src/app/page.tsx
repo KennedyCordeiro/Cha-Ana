@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { AdminDashboard } from "@/components/AdminDashboard";
 import { AuthCard } from "@/components/AuthCard";
 import { GuestGiftList } from "@/components/GuestGiftList";
+import { PageLoader } from "@/components/ui/loader";
 import { AUTH_STORAGE_KEY, type AuthSession } from "@/types/auth";
 
 export default function HomePage() {
@@ -38,11 +39,7 @@ export default function HomePage() {
 
   // Evita Hydration Mismatch entre SSR e leitura inicial do localStorage
   if (!mounted) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF9F6]">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#5B7065] border-t-transparent" />
-      </div>
-    );
+    return <PageLoader fullScreen message="Carregando..." />;
   }
 
   if (!session) {

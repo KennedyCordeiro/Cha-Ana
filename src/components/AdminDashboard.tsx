@@ -38,6 +38,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { PageLoader } from "@/components/ui/loader";
 import {
   Select,
   SelectContent,
@@ -550,9 +551,7 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
         {/* Tabela de Presentes */}
         <Card className="overflow-hidden">
           {loading ? (
-            <div className="p-10 text-center text-sm text-[#706A63]">
-              Carregando lista de presentes...
-            </div>
+            <PageLoader message="Carregando lista de presentes..." />
           ) : filteredGifts.length === 0 ? (
             <div className="flex flex-col items-center gap-3 p-12 text-center">
               <GiftIcon className="h-10 w-10 text-[#8C857B]" />

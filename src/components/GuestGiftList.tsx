@@ -33,6 +33,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { PageLoader } from "@/components/ui/loader";
 import {
   Select,
   SelectContent,
@@ -367,14 +368,7 @@ export function GuestGiftList({ session, onLogout }: GuestGiftListProps) {
 
         {/* Conteúdo */}
         {loading ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="h-48 animate-pulse rounded-2xl border border-[#E6DFD5] bg-white/70 p-6"
-              />
-            ))}
-          </div>
+          <PageLoader message="Carregando lista de presentes..." />
         ) : filteredGifts.length === 0 ? (
           <Card className="py-14 text-center">
             <CardContent className="flex flex-col items-center gap-3">
