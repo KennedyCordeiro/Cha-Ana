@@ -21,10 +21,10 @@ export function GiftLinkPreviewImage({
   const [imageUrl, setImageUrl] = useState<string | null>(() =>
     safeUrl && previewCache.has(safeUrl)
       ? (previewCache.get(safeUrl) ?? null)
-      : null
+      : null,
   );
   const [loading, setLoading] = useState<boolean>(() =>
-    Boolean(safeUrl && !previewCache.has(safeUrl))
+    Boolean(safeUrl && !previewCache.has(safeUrl)),
   );
   const [imgError, setImgError] = useState(false);
 
@@ -69,7 +69,7 @@ export function GiftLinkPreviewImage({
 
   const boxClass = cn(
     "relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border/70 bg-surface-muted sm:h-28 sm:w-28",
-    className
+    className,
   );
 
   if (loading) {
@@ -90,13 +90,13 @@ export function GiftLinkPreviewImage({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(boxClass, "group bg-surface")}
-      title="Abrir link de exemplo"
-    >
+      title="Abrir link de exemplo">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={imageUrl}
         alt={alt}
         loading="lazy"
+        referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
       />

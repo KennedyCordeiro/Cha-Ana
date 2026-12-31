@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sanitizeHttpUrl } from "@/lib/utils";
 
+const USER_AGENTS = [
+  "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+  "WhatsApp/2.23.20.0",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+];
+
 function isPrivateHost(hostname: string): boolean {
   const host = hostname.toLowerCase();
   if (
@@ -31,6 +37,13 @@ function isPrivateHost(hostname: string): boolean {
   return false;
 }
 
+function decodeHtmlEntities(str: string): string {
+  return str
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
 function extractMetaImage(html: string, baseUrl: string): string {
   const patterns = [
     /<meta[^>]+(?:property|name)=["'](?:og:image|og:image:secure_url|twitter:image|twitter:image:src)["'][^>]+content=["']([^"']+)["'][^>]*>/i,
@@ -45,7 +58,8 @@ function extractMetaImage(html: string, baseUrl: string): string {
     if (!rawCandidate) continue;
 
     try {
-      const resolved = new URL(rawCandidate, baseUrl).toString();
+      const cleaned = decodeHtmlEntities(rawCandidate);
+      const resolved = new URL(cleaned, baseUrl).toString();
       const safe = sanitizeHttpUrl(resolved);
       if (safe) return safe;
     } catch {
@@ -53,7 +67,45 @@ function extractMetaImage(html: string, baseUrl: string): string {
     }
   }
 
+  // Fallback: tenta extrair de JSON-LD (comum em páginas de produto)
+  const jsonLdMatch = html.match(
+    /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i,
+  );
+  if (jsonLdMatch?.[1]) {
+    try {
+      const data = JSON.parse(jsonLdMatch[1].trim());
+      const img = Array.isArray(data?.image) ? data.image[0] : data?.image;
+      if (typeof img === "string") {
+        const safe = sanitizeHttpUrl(new URL(img, baseUrl).toString());
+        if (safe) return safe;
+      }
+    } catch {
+      // ignora JSON inválido
+    }
+  }
+
   return "";
+}
+
+async function fetchMercadoLivreApiImage(url: string): Promise<string | null> {
+  const match = url.match(/MLB-?(\d{8,12})/i);
+  if (!match) return null;
+
+  const itemId = `MLB${match[1]}`;
+  try {
+    const res = await fetch(`https://api.mercadolibre.com/items/${itemId}`, {
+      signal: AbortSignal.timeout(4000),
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const candidate = data?.pictures?.[0]?.secure_url || data?.thumbnail;
+    return typeof candidate === "string"
+      ? sanitizeHttpUrl(candidate) || null
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function GET(request: NextRequest) {
@@ -70,40 +122,70 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ imageUrl: null }, { status: 400 });
     }
 
-    const res = await fetch(safeUrl, {
-      method: "GET",
-      redirect: "follow",
-      signal: AbortSignal.timeout(5000),
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (compatible; ChaDeCasaNovaBot/1.0; +https://vercel.app)",
-        Accept: "text/html,application/xhtml+xml",
-      },
-    });
+    let finalUrl = safeUrl;
+    let imageUrl: string | null = null;
 
-    if (!res.ok) {
-      return NextResponse.json({ imageUrl: null }, { status: 200 });
+    for (const userAgent of USER_AGENTS) {
+      try {
+        const res = await fetch(safeUrl, {
+          method: "GET",
+          redirect: "follow",
+          signal: AbortSignal.timeout(5000),
+          headers: {
+            "User-Agent": userAgent,
+            Accept:
+              "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+          },
+        });
+
+        if (!res.ok) continue;
+        finalUrl = res.url || safeUrl;
+
+        const contentType = res.headers.get("content-type") ?? "";
+        if (!contentType.includes("text/html")) continue;
+
+        const html = (await res.text()).slice(0, 200_000);
+        const found = extractMetaImage(html, finalUrl);
+        if (found) {
+          imageUrl = found;
+          break;
+        }
+      } catch {
+        continue;
+      }
     }
 
-    const contentType = res.headers.get("content-type") ?? "";
-    if (!contentType.includes("text/html")) {
-      return NextResponse.json({ imageUrl: null }, { status: 200 });
+    // Fallback para Mercado Livre via API pública caso o HTML não traga og:image
+    if (
+      !imageUrl &&
+      (finalUrl.includes("mercadolivre.com") ||
+        safeUrl.includes("mercadolivre.com") ||
+        safeUrl.includes("meli.la"))
+    ) {
+      imageUrl = await fetchMercadoLivreApiImage(finalUrl);
     }
-
-    // Lê apenas os primeiros ~120 KB onde ficam as meta tags do <head>
-    const html = (await res.text()).slice(0, 120_000);
-    const imageUrl = extractMetaImage(html, safeUrl) || null;
 
     return NextResponse.json(
       { imageUrl },
       {
         status: 200,
         headers: {
-          "Cache-Control": "public, max-age=86400, s-maxage=86400",
+          "Cache-Control": imageUrl
+            ? "public, max-age=86400, s-maxage=86400"
+            : "no-store",
         },
-      }
+      },
     );
   } catch {
-    return NextResponse.json({ imageUrl: null }, { status: 200 });
+    return NextResponse.json(
+      { imageUrl: null },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "no-store",
+        },
+      },
+    );
   }
 }
